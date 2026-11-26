@@ -2,7 +2,7 @@ import {useState} from 'react'
 import {getMatches} from '../database'
 
 export default function Scout() {
- const [match] = useState(() => getMatches().find(item => item.status === 'finished'))
+ const [match] = useState(() => getMatches().find(item => item.status === 'finished' && item.scout?.players))
  if (!match?.scout?.players) return null
 
  return <section id={`scout-${match.id}`} className="bg-graphite px-5 py-28">

@@ -1,4 +1,6 @@
-const STORAGE_KEY = 'sesi-voleibol:matches:v2'
+const STORAGE_KEY = 'sesi-voleibol:matches:v3'
+const LEGACY_STORAGE_KEY = 'sesi-voleibol:matches:v2'
+const LAST_SYNC_KEY = 'sesi-voleibol:matches:last-sync:v1'
 
 export const seedMatches = [
   {
@@ -92,22 +94,39 @@ export function getMatches() {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY)
     if (!stored) {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(seedMatches))
-      return seedMatches
+      const legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY)
+      const matches = legacy ? JSON.parse(legacy) : seedMatches
+      if (!Array.isArray(matches)) throw new Error('O cache de partidas possui um formato inválido.')
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(matches))
+      return matches
     }
 
     const matches = JSON.parse(stored)
-    return Array.isArray(matches) ? matches : seedMatches
+    if (!Array.isArray(matches)) throw new Error('O cache de partidas possui um formato inválido.')
+    return matches
   } catch (error) {
     console.error('Não foi possível ler o banco local de partidas.', error)
     return seedMatches
   }
 }
 
-export function saveMatches(matches) {
+export function getLastMatchesSync() {
+  if (typeof window === 'undefined') return null
+
+  try {
+    const value = Number(window.localStorage.getItem(LAST_SYNC_KEY))
+    return Number.isFinite(value) && value > 0 ? value : null
+  } catch (error) {
+    console.error('Não foi possível ler a data da última atualização dos jogos.', error)
+    return null
+  }
+}
+
+export function saveMatches(matches, updatedAt = Date.now()) {
   if (typeof window === 'undefined') return
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(matches))
+    window.localStorage.setItem(LAST_SYNC_KEY, String(updatedAt))
   } catch (error) {
     console.error('Não foi possível salvar o banco local de partidas.', error)
   }

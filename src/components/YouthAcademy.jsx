@@ -8,5 +8,5 @@ export default function YouthAcademy(){return(
  <p className="mt-6 max-w-xl text-lg">A base alimenta o time principal e as Seleções Brasileiras: cada categoria prepara a próxima.</p>
  <ul className="mt-14 grid gap-3 md:grid-cols-2">
   {trophies.map((t,i)=><li key={i} className="group flex gap-4 border-2 border-ink p-5 transition-all hover:-translate-y-1 hover:bg-sesi hover:text-bone hover:shadow-[6px_6px_0_#0B0B0B]">
-   <span className="font-display text-4xl text-sesi group-hover:text-bone" aria-hidden="true">★</span><span className="text-lg font-bold">{t}</span></li>)}
+   <span className="mt-2 h-5 w-5 shrink-0 rounded-full bg-sesi transition-colors group-hover:bg-bone" aria-hidden="true" /><span className="text-lg font-bold">{t}</span></li>)}
  </ul></section>)}
