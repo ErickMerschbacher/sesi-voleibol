@@ -5,6 +5,7 @@ import About from './components/About'
 import YouthAcademy from './components/YouthAcademy'
 import Roster from './components/Roster'
 import Schedule from './components/Schedule'
+import Scout from './components/Scout'
 import BauruMap3D from './components/BauruMap3D'
 import Footer from './components/Footer'
-export default function App(){return<><Navbar/><main><Hero/><Marquee/><About/><YouthAcademy/><Roster/><Schedule/><BauruMap3D/></main><Footer/></>}
+export default function App(){return<><Navbar/><main><Hero/><Marquee/><About/><YouthAcademy/><Roster/><Schedule/><Scout/><BauruMap3D/></main><Footer/></>}
