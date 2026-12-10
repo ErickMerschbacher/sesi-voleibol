@@ -98,11 +98,11 @@ export default function Schedule(){
  </div>
  <ul className="border-t border-white/20">
   {upcomingMatches.map(match=><li key={match.id} className="border-b border-white/20 py-5 transition-colors hover:bg-graphite md:px-3">
-   <div className="grid items-center gap-3 md:grid-cols-[9rem_6rem_1fr_12rem_auto]">
+   <div className="grid items-center gap-3 lg:grid-cols-[9rem_6rem_minmax(0,1fr)_12rem_auto]">
     <span className={`font-display text-4xl ${match.status==='finished'?'text-bone':'text-sesi'}`}>{dateFormatter.format(new Date(match.date))}</span>
     <span className="font-bold">{timeFormatter.format(new Date(match.date))}</span>
-    <span className="font-display text-2xl uppercase md:text-3xl">{match.home} <span className="text-sesi">×</span> {match.away}{['finished','live'].includes(match.status)&&<span className="ml-3 text-sesi">{match.homeSets}–{match.awaySets}</span>}</span>
-    <span className="text-sm text-bone/70">{match.status==='finished'?'ENCERRADO':match.status==='live'?'EM ANDAMENTO':match.status==='postponed'?'ADIADO':'PRÓXIMO'} · RODADA {match.round ?? '—'} · JOGO {match.gameNumber ?? '—'} · {match.venue}{match.city?` · ${match.city}`:''}</span>
+    <span className="min-w-0 break-words font-display text-2xl uppercase md:text-3xl">{match.home} <span className="text-sesi">×</span> {match.away}{['finished','live'].includes(match.status)&&<span className="ml-3 text-sesi">{match.homeSets}–{match.awaySets}</span>}</span>
+    <span className="min-w-0 text-sm text-bone/70">{match.status==='finished'?'ENCERRADO':match.status==='live'?'EM ANDAMENTO':match.status==='postponed'?'ADIADO':'PRÓXIMO'} · RODADA {match.round ?? '—'} · JOGO {match.gameNumber ?? '—'} · {match.venue}{match.city?` · ${match.city}`:''}</span>
     <a href="https://www.sesisp.org.br/eventos?data=0&dataInicio=&dataFim=&codigoUnidade=c89b7bed-4b68-45b8-8196-edffdb0da36a&search=" className="bg-bone px-4 py-2 text-center text-xs font-bold text-ink hover:bg-sesi hover:text-bone">INGRESSOS</a>
    </div>
   </li>)}
