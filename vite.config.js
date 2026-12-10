@@ -1,11 +1,17 @@
 import {defineConfig} from 'vite'
 import react from '@vitejs/plugin-react'
 import {handleMatchesRequest} from './server/matches.js'
+import {handleWomensTeamRequest} from './server/womensTeam.js'
+import {handleWomensMatchesRequest} from './server/womensMatches.js'
 
 function matchesApiPlugin() {
   const middleware = (request, response, next) => {
-    handleMatchesRequest(request, response).then(handled => {
-      if (!handled) next()
+    Promise.all([
+      handleMatchesRequest(request, response),
+      handleWomensTeamRequest(request, response),
+      handleWomensMatchesRequest(request, response),
+    ]).then(([matchesHandled, womensTeamHandled, womensMatchesHandled]) => {
+      if (!matchesHandled && !womensTeamHandled && !womensMatchesHandled) next()
     }).catch(next)
   }
 

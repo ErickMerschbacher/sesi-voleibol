@@ -10,6 +10,9 @@ function makeMatch(overrides = {}) {
     MatchDateTime: '2026-11-27T22:30:00+01:00',
     HomeTeam: 'SESI BAURU',
     GuestTeam: 'VIAPOL VÔLEI SÃO JOSÉ',
+    HomeTeam_ID: 2253022,
+    GuestTeam_ID: 2253023,
+    report: 'https://cbv.com.br/relatorio.pdf',
     PointsHome: 0,
     PointsGuest: 0,
     WonSetHome: 0,
@@ -67,16 +70,28 @@ test('parses official fixtures and keeps only SESI Bauru matches', () => {
   assert.equal(matches[1].status, 'upcoming')
   assert.equal(matches[1].venue, 'Arena Paulo Skaf')
   assert.equal(matches[1].city, 'Bauru')
+  assert.equal(matches[1].statsUrl, 'https://widgets.volleystation.com/team-stats/123?home_color=1297B2&away_color=171D55&home_image=https%3A%2F%2Fassets.volleystation.com%2Fwebsite%2Fteams%2F2253022%2Fbadge.png&away_image=https%3A%2F%2Fassets.volleystation.com%2Fwebsite%2Fteams%2F2253023%2Fbadge.png')
+  assert.equal(matches[1].report, 'https://cbv.com.br/relatorio.pdf')
 })
 
 test('identifies live and postponed fixtures', () => {
   const [live, postponed] = parseOfficialMatches(makePage([
-    makeMatch({WonSetHome: 1, Set1Home: 25, Set1Guest: 20}),
+    makeMatch({isLive:true, WonSetHome: 1, Set1Home: 25, Set1Guest: 20}),
     makeMatch({ChampionshipMatch_ID: 125, postponed: true}),
   ]))
 
   assert.equal(live.status, 'live')
   assert.equal(postponed.status, 'postponed')
+})
+
+test('marks games finished only when the official feed says so or a team wins three sets', () => {
+  const [finished,live] = parseOfficialMatches(makePage([
+    makeMatch({ChampionshipMatch_ID:126, isFinished:true, WonSetHome:2, WonSetGuest:3}),
+    makeMatch({ChampionshipMatch_ID:127, WonSetHome:1, Set1Home:25, Set1Guest:20}),
+  ]))
+
+  assert.equal(finished.status, 'finished')
+  assert.equal(live.status, 'live')
 })
 
 test('reports malformed or empty CBV responses', () => {

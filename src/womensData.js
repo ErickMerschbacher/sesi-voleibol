@@ -1,0 +1,22 @@
+export const womensTeamFallback = {
+  team: 'SESI Vôlei Bauru',
+  season: '26/27',
+  summary: {ranking: '3º', points: '19', matches: '8', wins: '7'},
+  players: [
+    {n:'01',name:'MILKA',pos:'Central',attack:'43 pts',block:'15 pts',serve:'4 pts',reception:'35.71 %',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/3984/file_6abc08c32ede28_79240943.png'},
+    {n:'02',name:'DIANA',pos:'Central',attack:'63 pts',block:'25 pts',serve:'7 pts',reception:'60 %',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/3977/file_6abd6d1ad3bae1_80779154.png'},
+    {n:'03',name:'DANI LINS',pos:'Levantador',attack:'8 pts',block:'6 pts',serve:'9 pts',reception:'0 %',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/3976/file_6abc087c433178_96597889.png'},
+    {n:'04',name:'CLAUDINHA',pos:'Levantador',attack:'0 pts',block:'0 pts',serve:'1 pts',reception:'0 %',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/3974/file_6abc0870849782_27374943.png'},
+    {n:'05',name:'MARIA PAULA',pos:'Central',attack:'0 pts',block:'0 pts',serve:'0 pts',reception:'0 %',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/5805/file_6aedddc03eada9_74411190.png'},
+    {n:'06',name:'SOFIA MALDONADO',pos:'Ponteiro',attack:'64 pts',block:'3 pts',serve:'4 pts',reception:'36.26 %',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/5401/file_6ad2396030fcc5_81497186.png'},
+    {n:'07',name:'FINGALL',pos:'Oposto',attack:'57 pts',block:'6 pts',serve:'4 pts',reception:'50 %',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/3985/file_6abc08d022a314_56409762.png'},
+    {n:'08',name:'ISABELLA',pos:'Ponteiro',attack:'6 pts',block:'1 pts',serve:'0 pts',reception:'0 %',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/3980/file_6abc08a0293df9_41763537.png'},
+    {n:'09',name:'LÍVIA',pos:'Central',attack:'0 pts',block:'0 pts',serve:'0 pts',reception:'0 %',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/3982/file_6abc08aad5ee89_70036271.png'},
+    {n:'11',name:'LARA',pos:'Central',attack:'--',block:'--',serve:'--',reception:'--',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/5458/file_6ad0f3de2eee70_25581151.png'},
+    {n:'14',name:'MAIRA',pos:'Ponteiro',attack:'55 pts',block:'6 pts',serve:'3 pts',reception:'74.39 %',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/3983/file_6abc08b60c3912_35186336.png'},
+    {n:'16',name:'BRUNA',pos:'Oposto',attack:'36 pts',block:'4 pts',serve:'4 pts',reception:'100 %',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/3973/file_6abc08653d90d9_11298715.png'},
+    {n:'17',name:'ACOSTA',pos:'Ponteiro',attack:'58 pts',block:'7 pts',serve:'1 pts',reception:'59.76 %',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/3986/file_6abc08dd171cc5_17389982.png'},
+    {n:'19',name:'SOFIA WIIL',pos:'Líbero',attack:'0 pts',block:'0 pts',serve:'0 pts',reception:'28.57 %',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/3987/file_6abc08e6c89075_78864544.png'},
+    {n:'20',name:'LELÊ',pos:'Líbero',attack:'0 pts',block:'0 pts',serve:'0 pts',reception:'68.22 %',photo:'https://storage.googleapis.com/sge-documentos-publicos/CBV/inscricao/foto/79/3978/file_6abc08915b2db0_02947144.png'},
+  ],
+}

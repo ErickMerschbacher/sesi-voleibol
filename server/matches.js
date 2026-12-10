@@ -1,5 +1,5 @@
 const CBV_SCHEDULE_URL = 'https://cbv.com.br/volei-de-quadra/superliga-a-masculina'
-const CACHE_DURATION_MS = 60 * 60 * 1000
+const CACHE_DURATION_MS = 10 * 1000
 
 let cachedMatches
 let cacheUpdatedAt = 0
@@ -40,13 +40,29 @@ function normalizeMatch(match) {
   }
 
   const homeIsSesi = home.includes('SESI BAURU')
+  const statsUrl = Number.isInteger(match.HomeTeam_ID) && Number.isInteger(match.GuestTeam_ID)
+    ? new URLSearchParams({
+      home_color: '1297B2',
+      away_color: '171D55',
+      home_image: `https://assets.volleystation.com/website/teams/${match.HomeTeam_ID}/badge.png`,
+      away_image: `https://assets.volleystation.com/website/teams/${match.GuestTeam_ID}/badge.png`,
+    })
+    : null
   const setScores = [1, 2, 3, 4, 5]
     .map(number => [match[`Set${number}Home`], match[`Set${number}Guest`]])
     .filter(([homeScore, awayScore]) => homeScore > 0 && awayScore > 0)
     .map(([homeScore, awayScore]) => `${homeScore}-${awayScore}`)
   const hasStarted = match.WonSetHome > 0 || match.WonSetGuest > 0 || setScores.length > 0
-  const hasResult = match.PointsHome > 0 || match.PointsGuest > 0
-  const status = match.postponed ? 'postponed' : hasResult ? 'finished' : hasStarted ? 'live' : 'upcoming'
+  const isFinished = match.isFinished === true || match.WonSetHome >= 3 || match.WonSetGuest >= 3
+  const status = match.postponed
+    ? 'postponed'
+    : match.isLive === true
+      ? 'live'
+      : isFinished
+        ? 'finished'
+        : hasStarted
+          ? 'live'
+          : 'upcoming'
 
   return {
     id: String(match.ChampionshipMatch_ID),
@@ -61,6 +77,10 @@ function normalizeMatch(match) {
     awaySets: Number(match.WonSetGuest) || 0,
     status,
     source: `https://cbv.com.br/jogo/${match.ChampionshipMatch_ID}`,
+    statsUrl: statsUrl
+      ? `https://widgets.volleystation.com/team-stats/${match.ChampionshipMatch_ID}?${statsUrl}`
+      : null,
+    report: typeof match.report === 'string' ? match.report : null,
     sets: setScores,
   }
 }

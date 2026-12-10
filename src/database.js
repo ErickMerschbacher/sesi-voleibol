@@ -1,6 +1,8 @@
 const STORAGE_KEY = 'sesi-voleibol:matches:v3'
 const LEGACY_STORAGE_KEY = 'sesi-voleibol:matches:v2'
 const LAST_SYNC_KEY = 'sesi-voleibol:matches:last-sync:v1'
+const WOMENS_MATCHES_KEY = 'sesi-voleibol:womens-matches:v1'
+const WOMENS_LAST_SYNC_KEY = 'sesi-voleibol:womens-matches:last-sync:v1'
 
 export const seedMatches = [
   {
@@ -129,5 +131,43 @@ export function saveMatches(matches, updatedAt = Date.now()) {
     window.localStorage.setItem(LAST_SYNC_KEY, String(updatedAt))
   } catch (error) {
     console.error('Não foi possível salvar o banco local de partidas.', error)
+  }
+}
+
+export function getWomensMatches() {
+  if (typeof window === 'undefined') return []
+
+  try {
+    const stored = window.localStorage.getItem(WOMENS_MATCHES_KEY)
+    if (!stored) return []
+    const matches = JSON.parse(stored)
+    if (!Array.isArray(matches)) throw new Error('O cache de jogos femininos possui um formato inválido.')
+    return matches
+  } catch (error) {
+    console.error('Não foi possível ler o banco local de jogos femininos.', error)
+    return []
+  }
+}
+
+export function getLastWomensMatchesSync() {
+  if (typeof window === 'undefined') return null
+
+  try {
+    const value = Number(window.localStorage.getItem(WOMENS_LAST_SYNC_KEY))
+    return Number.isFinite(value) && value > 0 ? value : null
+  } catch (error) {
+    console.error('Não foi possível ler a data da última atualização dos jogos femininos.', error)
+    return null
+  }
+}
+
+export function saveWomensMatches(matches, updatedAt = Date.now()) {
+  if (typeof window === 'undefined') return
+
+  try {
+    window.localStorage.setItem(WOMENS_MATCHES_KEY, JSON.stringify(matches))
+    window.localStorage.setItem(WOMENS_LAST_SYNC_KEY, String(updatedAt))
+  } catch (error) {
+    console.error('Não foi possível salvar o banco local de jogos femininos.', error)
   }
 }

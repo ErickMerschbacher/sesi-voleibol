@@ -3,6 +3,8 @@ import {readFile, stat} from 'node:fs/promises'
 import {extname, resolve, sep} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {handleMatchesRequest} from './server/matches.js'
+import {handleWomensTeamRequest} from './server/womensTeam.js'
+import {handleWomensMatchesRequest} from './server/womensMatches.js'
 
 const root = resolve(fileURLToPath(new URL('./dist', import.meta.url)))
 const port = Number(process.env.PORT || 4174)
@@ -19,6 +21,8 @@ const contentTypes = {
 
 const server = createServer(async (request, response) => {
   if (await handleMatchesRequest(request, response)) return
+  if (await handleWomensTeamRequest(request, response)) return
+  if (await handleWomensMatchesRequest(request, response)) return
 
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.statusCode = 405
