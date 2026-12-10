@@ -10,6 +10,7 @@ const syncFormatter = new Intl.DateTimeFormat('pt-BR', {day:'2-digit', month:'2-
 const dateFormatter = new Intl.DateTimeFormat('pt-BR', {day:'2-digit', month:'short', timeZone:'America/Sao_Paulo'})
 const timeFormatter = new Intl.DateTimeFormat('pt-BR', {hour:'2-digit', minute:'2-digit', timeZone:'America/Sao_Paulo'})
 const matchesRefreshInterval = 24 * 60 * 60 * 1000
+const upcomingMatchLimit = 3
 
 function isValidTeam(team) {
   return team && Array.isArray(team.players)
@@ -103,6 +104,10 @@ export default function WomensTeam() {
     : matchesSync.status === 'error'
       ? `NÃO FOI POSSÍVEL ATUALIZAR · ${matchesSync.updatedAt ? `ÚLTIMA ATUALIZAÇÃO ${syncFormatter.format(new Date(matchesSync.updatedAt))}` : 'EXIBINDO DADOS DISPONÍVEIS'}`
       : `DADOS DA CBV · ATUALIZADOS ${syncFormatter.format(new Date(matchesSync.updatedAt))}`
+  const upcomingMatches = matches
+    .filter(match => match.status === 'upcoming' && Date.parse(match.date) > Date.now())
+    .sort((first, second) => Date.parse(first.date) - Date.parse(second.date))
+    .slice(0, upcomingMatchLimit)
 
   return <>
     <Navbar isFemale />
@@ -142,38 +147,36 @@ export default function WomensTeam() {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[.25em] text-sesi">Superliga Feminina · CBV</p>
-            <h2 className="font-display text-6xl uppercase leading-none md:text-8xl">Jogos & <span className="outline-text">resultados</span></h2>
+            <h2 className="font-display text-6xl uppercase leading-none md:text-8xl">Próximos <span className="outline-text">jogos</span></h2>
           </div>
           <div className="max-w-xs text-right text-xs uppercase tracking-wide text-bone/60">
             <p>Temporada {team.season || womensTeamFallback.season}</p>
             <p role="status" aria-live="polite" className={`mt-2 ${matchesSync.status === 'error' ? 'text-amber-300' : 'text-sesi'}`}>{matchesSyncMessage}</p>
           </div>
         </div>
-        {matches.length > 0 ? <ul className="border-t border-white/20">
-          {matches.map(match => <li key={match.id} className="border-b border-white/20 py-5 transition-colors hover:bg-ink/40 md:px-3">
+        {upcomingMatches.length > 0 ? <ul className="border-t border-white/20">
+          {upcomingMatches.map(match => <li key={match.id} className="border-b border-white/20 py-5 transition-colors hover:bg-ink/40 md:px-3">
             <div className="grid items-center gap-4 md:grid-cols-[9rem_1fr_auto]">
               <div>
-                <p className={`font-display text-4xl ${match.status === 'upcoming' ? 'text-sesi' : 'text-bone'}`}>{dateFormatter.format(new Date(match.date))}</p>
+                <p className="font-display text-4xl text-sesi">{dateFormatter.format(new Date(match.date))}</p>
                 <p className="font-bold">{timeFormatter.format(new Date(match.date))}</p>
               </div>
               <div>
                 <p className="text-xs uppercase tracking-wide text-bone/60">
-                  {match.status === 'finished' ? 'ENCERRADO' : match.status === 'live' ? 'EM ANDAMENTO' : match.status === 'postponed' ? 'ADIADO' : 'PRÓXIMO'}
+                  PRÓXIMO
                   {' · RODADA '}{match.round ?? '—'}{' · JOGO '}{match.gameNumber ?? '—'}{' · '}{match.venue}
                 </p>
                 <h3 className="mt-1 font-display text-2xl uppercase md:text-3xl">
                   {match.home} <span className="text-sesi">×</span> {match.away}
-                  {['finished','live'].includes(match.status) && <span className="ml-3 text-sesi">{match.homeSets}–{match.awaySets}</span>}
                 </h3>
-                {match.sets?.length > 0 && <p className="mt-1 text-sm text-bone/60">Parciais: {match.sets.join(' · ')}</p>}
               </div>
-              {match.status === 'upcoming' && match.isHome
+              {match.isHome
                 ? <a href={ticketUrl} target="_blank" rel="noreferrer" className="bg-bone px-4 py-3 text-center text-xs font-bold text-ink hover:bg-sesi hover:text-bone">RESERVAR INGRESSO ↗</a>
                 : <a href={match.source} target="_blank" rel="noreferrer" className="w-fit border border-bone/40 px-4 py-3 text-center text-xs font-bold hover:border-sesi hover:text-sesi">VER NA CBV ↗</a>}
             </div>
           </li>)}
         </ul> : <p className="border-t border-white/20 py-6 text-sm text-bone/60">
-          {matchesSync.status === 'loading' ? 'Carregando os jogos da temporada…' : 'Não foi possível carregar os jogos. Consulte a tabela oficial da CBV.'}
+          {matchesSync.status === 'loading' ? 'Carregando os próximos jogos…' : matchesSync.status === 'error' && matches.length === 0 ? 'Não foi possível carregar os jogos. Consulte a tabela oficial da CBV.' : 'Não há próximos jogos agendados no momento.'}
           {' '}<a href="https://cbv.com.br/volei-de-quadra/superliga-a-feminina#agenda" target="_blank" rel="noreferrer" className="underline decoration-sesi underline-offset-4 hover:text-sesi">Abrir tabela da CBV ↗</a>
         </p>}
       </section>
