@@ -26,6 +26,7 @@ function isValidMatches(matches) {
 
 export default function WomensTeam() {
   const [team, setTeam] = useState(womensTeamFallback)
+  const [rosterOpen, setRosterOpen] = useState(false)
   const [sync, setSync] = useState({status:'loading', updatedAt:null})
   const [matches, setMatches] = useState(getWomensMatches)
   const [matchesSync, setMatchesSync] = useState({status:'loading', updatedAt:getLastWomensMatchesSync()})
@@ -185,17 +186,26 @@ export default function WomensTeam() {
         <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[.25em] text-sesi">/ Elenco oficial</p>
-            <h2 className="font-display text-6xl uppercase leading-none md:text-8xl">Atletas & <span className="outline-text">destaques</span></h2>
+            <h2 className="font-display text-6xl uppercase leading-none md:text-8xl">Atletas & <span className="text-sesi">destaques</span></h2>
           </div>
-          <p className="max-w-xs text-sm text-bone/60">Inscrições e estatísticas individuais publicadas pela Confederação Brasileira de Voleibol.</p>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <p className="max-w-xs text-sm text-bone/60">Inscrições e estatísticas individuais publicadas pela Confederação Brasileira de Voleibol.</p>
+            <button
+              type="button"
+              aria-expanded={rosterOpen}
+              aria-controls="female-roster"
+              onClick={() => setRosterOpen(open => !open)}
+              className="border border-sesi bg-sesi px-4 py-3 text-xs font-bold uppercase tracking-wider text-ink transition-colors hover:bg-bone hover:border-bone lg:hidden"
+            >{rosterOpen ? 'Ocultar elenco −' : 'Ver elenco +'}</button>
+          </div>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {team.players.map(player => <article key={player.n} tabIndex={0} className="group relative h-[26rem] overflow-hidden border border-white/10 bg-graphite">
-            <span className="absolute -right-3 -top-8 z-0 font-display text-[13rem] leading-none text-white/10 transition-colors group-hover:text-sesi group-focus:text-sesi">{player.n}</span>
-            {player.photo && <img src={player.photo} alt={`Foto de ${player.name}, ${player.pos} do SESI Vôlei Bauru`} loading="lazy" className="absolute inset-0 z-10 h-full w-full bg-graphite object-cover object-top opacity-70 grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0 group-focus:scale-105 group-focus:grayscale-0" />}
-            <div className="absolute inset-0 z-20 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 z-30 p-5">
-              <p className="text-sm text-bone/70">{player.pos}</p>
+        <div id="female-roster" className={`${rosterOpen ? 'grid' : 'hidden'} gap-4 sm:grid-cols-2 lg:grid`}>
+          {team.players.map(player => <article key={player.n} tabIndex={0} className="group relative h-[26rem] overflow-hidden border border-sesi/30 bg-graphite shadow-[inset_0_-3px_0_#E30613] transition-colors hover:border-sesi focus-visible:border-sesi">
+            <span className="absolute -right-3 -top-8 z-0 font-display text-[13rem] leading-none text-sesi/30 transition-colors group-hover:text-sesi/60 group-focus:text-sesi/60">{player.n}</span>
+            {player.photo && <img src={player.photo} alt={`Foto de ${player.name}, ${player.pos} do SESI Vôlei Bauru`} loading="lazy" className="absolute inset-0 z-10 h-full w-full bg-graphite object-cover object-top opacity-100 transition duration-500 group-hover:scale-105" />}
+            <div className="absolute inset-0 z-20 bg-gradient-to-t from-ink/95 via-ink/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 z-30 border-t border-sesi/50 bg-gradient-to-r from-ink/80 to-transparent p-5">
+              <p className="text-sm font-bold uppercase tracking-wide text-sesi">{player.pos}</p>
               <h3 className="font-display text-4xl uppercase">{player.name}</h3>
               <dl className="grid max-h-0 grid-cols-2 gap-2 overflow-hidden text-sm opacity-0 transition-all duration-300 group-hover:mt-4 group-hover:max-h-28 group-hover:opacity-100 group-focus:mt-4 group-focus:max-h-28 group-focus:opacity-100">
                 {[['Ataque',player.attack],['Bloqueio',player.block],['Saque',player.serve],['Eff. recepção',player.reception]].map(([label, value]) => <div key={label}><dt className="text-bone/60">{label}</dt><dd className="font-bold">{value}</dd></div>)}
